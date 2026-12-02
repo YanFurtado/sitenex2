@@ -3,11 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>:root{color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
-<title>Parceiro NEX</title>
-<meta name="description" content="Parceiro certificado da NEX, o CRM com Agente de IA no WhatsApp.">
-<meta property="og:type" content="profile">
+<title>Fale com um especialista · NEX</title>
+<meta name="description" content="Preencha o formulário e receba o contato de um especialista da NEX pelo WhatsApp para ver o CRM com Agente de IA funcionando no seu negócio.">
 <meta name="theme-color" content="#08080c">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -58,31 +57,36 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .btn-ghost:hover{border-color:rgba(255,255,255,.36);background:rgba(255,255,255,.05)}
 .btn .arr{transition:transform .3s var(--ease)}.btn:hover .arr{transform:translateX(4px)}
 .btn-sm{padding:10px 18px;font-size:14px}
-@keyframes shimmer{to{background-position:-220% 0}}
+.dot{position:relative;width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--ok);animation:ping 1.8s ease-out infinite}
+@keyframes ping{to{transform:scale(2.6);opacity:0}}
+.badge{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:999px;padding:7px 16px;font-size:13.5px;color:var(--muted);backdrop-filter:blur(8px);animation:rise .9s var(--ease) both}
 @keyframes rise{from{opacity:0;transform:translateY(16px);filter:blur(6px)}}
-.ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:40px;animation:rise 1s .9s var(--ease) both}
-/* Reveal: visível em repouso; anima com a rolagem onde o navegador suporta */
-@supports (animation-timeline:view()){
-  .rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
-  @keyframes rv{from{opacity:0;transform:translateY(34px);filter:blur(8px)}}
-}
-.sec{padding-block:50px}
-.sec-head{max-width:760px;margin:0 auto;text-align:center}
-.sec-head h2{font-size:clamp(34px,5vw,58px);font-weight:600;margin-top:14px;line-height:1.03}
-.sec-head p{margin:18px auto 0;font-size:18px;color:var(--muted);max-width:620px}
 .purple-card{border:1px solid rgba(91,43,255,.55);border-radius:26px;
   background:radial-gradient(120% 90% at 0% 0%,rgba(91,43,255,.5),transparent 55%),radial-gradient(90% 80% at 100% 100%,rgba(75,30,240,.4),transparent 60%),linear-gradient(160deg,#1d0f4d,#120a33 55%,#0d0a1f);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 30px 90px -30px rgba(91,43,255,.7)}
-.cta2{position:relative;isolation:isolate;overflow:hidden;border-radius:36px;margin-block:20px 50px;padding:100px 24px;text-align:center;border:1px solid rgba(91,43,255,.55)}
-.cta2::before{content:"";position:absolute;inset:-50%;z-index:-2;background:conic-gradient(from 0deg,transparent 0 70%,rgba(124,92,255,.9),rgba(47,211,255,.7),transparent 95%);animation:spin 9s linear infinite}
-.cta2::after{content:"";position:absolute;inset:1px;z-index:-1;border-radius:35px;background:radial-gradient(ellipse at 50% 120%,rgba(122,92,255,.55),transparent 60%),linear-gradient(160deg,#1d0f4d,#120a33 55%,#0d0a1f)}
-.cta2 .big{font:700 clamp(64px,11vw,140px)/1 var(--f-display);letter-spacing:-.05em;background:linear-gradient(180deg,#fff,#a78bff);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
-.cta2 .big-l{font:500 12px var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:#b9a3ff;margin-top:6px}
-.cta2 h2{font-size:clamp(34px,5.4vw,66px);font-weight:700;max-width:880px;margin:30px auto 0;letter-spacing:-.04em}
-.cta2 p{max-width:560px;margin:20px auto 0;font-size:18px;color:#d6ccf7}
-.cta2 .ctas{animation:none;margin-top:40px}
-.cta2 .btn-primary{padding:18px 34px;font-size:16px}
-@keyframes spin{to{transform:rotate(1turn)}}
+/* Formulário: copiado da Hero de index.html */
+.h2-form{padding:clamp(22px,3vw,32px);animation:rise 1.1s .3s var(--ease) both}
+.h2-form h3{font-size:24px;font-weight:600}
+.h2-form .sub{margin-top:6px;color:#c9c0ef;font-size:14.5px}
+.h2-form form{display:flex;flex-direction:column;gap:14px;margin-top:22px}
+.fld{display:flex;flex-direction:column;gap:7px;min-width:0}
+.fld label{font-weight:600;font-size:13.5px}
+.fld input,.fld select{width:100%;font:500 15px var(--f-body);color:#fff;background:rgba(7,6,15,.6);border:1px solid rgba(160,130,255,.28);border-radius:13px;padding:13px 14px;transition:border-color .2s,box-shadow .2s}
+.fld input:focus,.fld select:focus{outline:none;border-color:#8b5cff;box-shadow:0 0 0 4px rgba(91,43,255,.25)}
+.fld input::placeholder{color:#7a70aa}
+.fld .err{display:none;font-size:12.5px;color:#ff6b81}
+.fld.invalid .err{display:block}.fld.invalid input,.fld.invalid select{border-color:#ff6b81}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.h2-form .btn-primary{justify-content:center;margin-top:4px;padding:16px 24px;font-size:16px;border:0;cursor:pointer;font-family:var(--f-body)}
+.h2-form .fine{font-size:12px;color:#9d8fd6;text-align:center}
+.h2-form .fine a{color:#c9b8ff}
+.h2-ok{display:flex;flex-direction:column;gap:14px;margin-top:20px;text-align:left}
+.h2-ok b{font:600 22px var(--f-display)}
+.h2-ok p{color:#c9c0ef}
+.btn-wa{background:#1faa59;color:#fff;justify-content:center;box-shadow:0 10px 40px -12px rgba(31,170,89,.9)}
+.btn-wa:hover{background:#22bb62}
+.h2-ok .alt{font-size:14px;color:#c9b8ff;text-align:center}
 /* RODAPÉ — colunas de informação + faixa legal */
 footer{border-top:1px solid rgba(91,43,255,.3);background:linear-gradient(to bottom,#0a0817,#07060f)}
 .ft-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-block:64px 48px}
@@ -112,45 +116,65 @@ footer{border-top:1px solid rgba(91,43,255,.3);background:linear-gradient(to bot
 .skip{position:fixed;left:16px;top:-60px;z-index:200;padding:10px 16px;border-radius:10px;background:#fff;color:#0b0b12;font-weight:600;transition:top .2s}
 .skip:focus{top:calc(12px + env(safe-area-inset-top,0px))}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media(max-width:700px){.nav.scrolled{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(8,8,12,.94)}}
+/* Página do formulário */
+.fm-top{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(8,8,12,.85);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.fm-top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.fm-back{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;font-weight:600;color:#c4b5fd}
+.fm-back:hover{color:#fff}
+.fm-page{position:relative;isolation:isolate;min-height:100vh;min-height:100dvh;padding:120px 0 70px;display:grid;place-items:center}
+.fm-page::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(700px 420px at 50% 10%,rgba(var(--accent-rgb),.3),transparent 70%)}
+.fm-wrap{width:min(560px,100%);margin:0 auto;padding-left:var(--gutter-l);padding-right:var(--gutter-r);display:flex;flex-direction:column;gap:18px}
+.fm-wrap>.badge{align-self:center}
+@media(max-width:700px){.fm-top,.badge{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.fm-top{background:rgba(8,8,12,.96)}}
 </style>
-<link rel="stylesheet" href="/nex-cookies.css?v=1">
-<link rel="stylesheet" href="/parceiros.css?v=2">
+<link rel="stylesheet" href="nex-cookies.css?v=1">
 <!-- Meta Pixel (ID e eventos centralizados em nex-pixel.js; só carrega com consentimento de marketing) -->
-<script src="/nex-pixel.js?v=1"></script>
+<script src="nex-pixel.js?v=1"></script>
 </head>
 <body>
-<a class="skip" href="#conteudo">Pular para o conteúdo</a>
-<header class="nav" id="nav">
+<a class="skip" href="#form-topo">Pular para o formulário</a>
+<header class="fm-top">
   <div class="wrap">
-    <a href="/" class="logo"><svg class="logo-svg" viewBox="100 15 1820 640" role="img" aria-label="NEX"><path d="M112 105 L228 105 Q252 105 270 122 L612 440 L612 595 L216 243 L145 140 L216 282 L216 460 L112 548 Z"/><path d="M612 205 L612 150 Q612 105 660 105 L1100 105 L1200 205 Z M688 275 L1115 275 L1045 365 L752 365 Z M655 308 L750 395 L750 450 L1250 450 L1150 550 L700 550 Q655 550 655 505 Z"/><path d="M1165 105 L1330 105 L1502 268 L1440 330 Z M1140 640 L1830 25 L1772 102 L1900 105 L1610 350 L1830 550 L1665 550 L1505 400 Z"/></svg></a>
-    <ul id="nav-menu">
-      <li><a href="/#sistema">Sistema</a></li><li><a href="/#ia">Análise com IA</a></li>
-      <li><a href="/#planos">Planos</a></li><li><a href="/#quem-somos">Quem somos</a></li>
-      <li><a href="/parceiros" aria-current="page">Parceiros</a></li><li><a href="/#faq">FAQ</a></li>
-    </ul>
-    <a href="https://wa.me/5587988578910?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20de%20parceiros%20da%20NEX%20e%20quero%20saber%20mais." class="btn btn-primary btn-sm" target="_blank" rel="noopener" data-meta-event="Contact" data-meta-name="WhatsApp (menu, parceiros)">Fale conosco</a>
-    <button type="button" class="nav-burger" aria-controls="nav-menu" aria-expanded="false" aria-label="Abrir menu"><svg class="b" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7l-1.4-1.4L9.2 12 2.9 5.7l1.4-1.4 6.3 6.3 6.3-6.3z"/></svg></button>
+    <a href="./" class="logo"><svg class="logo-svg" viewBox="100 15 1820 640" role="img" aria-label="NEX"><path d="M112 105 L228 105 Q252 105 270 122 L612 440 L612 595 L216 243 L145 140 L216 282 L216 460 L112 548 Z"/><path d="M612 205 L612 150 Q612 105 660 105 L1100 105 L1200 205 Z M688 275 L1115 275 L1045 365 L752 365 Z M655 308 L750 395 L750 450 L1250 450 L1150 550 L700 550 Q655 550 655 505 Z"/><path d="M1165 105 L1330 105 L1502 268 L1440 330 Z M1140 640 L1830 25 L1772 102 L1900 105 L1610 350 L1830 550 L1665 550 L1505 400 Z"/></svg></a>
+    <a class="fm-back" href="./">← Voltar para a página inicial</a>
   </div>
 </header>
-<main id="top">
-<span id="conteudo" tabindex="-1"></span>
-<section class="pt-profile">
-  <div class="wrap">
-    <a class="pt-back" href="/parceiros">← Voltar para parceiros</a>
-    <div id="pt-profile"></div>
+<main class="fm-page">
+  <div class="fm-wrap">
+    <span class="badge"><span class="dot"></span>CRM + Agente de IA no seu WhatsApp</span>
+    <div class="h2-form purple-card" id="form-topo">
+      <span class="eyebrow">Fale com um especialista</span>
+      <h3 style="margin-top:10px">Veja a NEX funcionando no seu negócio</h3>
+      <p class="sub">Preencha e receba o contato do nosso time pelo WhatsApp.</p>
+      <form id="lead-form" novalidate>
+        <div class="fld"><label for="lf-nome">Nome</label><input id="lf-nome" type="text" autocomplete="name" placeholder="Seu nome"><span class="err">Informe seu nome.</span></div>
+        <div class="row2">
+          <div class="fld"><label for="lf-whats">WhatsApp</label><input id="lf-whats" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000"><span class="err">WhatsApp com DDD.</span></div>
+          <div class="fld"><label for="lf-emp">Empresa</label><input id="lf-emp" type="text" autocomplete="organization" placeholder="Nome da empresa"><span class="err">Informe a empresa.</span></div>
+        </div>
+        <div class="fld"><label for="lf-leads">Quantos contatos você recebe por mês?</label>
+          <select id="lf-leads"><option value="">Selecione</option><option>Menos de 50</option><option>50 a 200</option><option>200 a 500</option><option>Mais de 500</option></select><span class="err">Selecione uma opção.</span></div>
+        <button type="submit" class="btn btn-primary">Quero ver a NEX no meu negócio →</button>
+        <p class="fine">Sem compromisso. Seus dados seguem a <a href="https://nexinteligence.com.br/privacidade" target="_blank" rel="noopener">Política de privacidade</a>.</p>
+      </form>
+      <div class="h2-ok" id="lead-ok" hidden>
+        <b id="lead-ok-t">Pronto!</b>
+        <p>Toque no botão para enviar seus dados no WhatsApp. Nosso time responde das 8h às 18h.</p>
+        <a class="btn btn-wa" id="lead-wa" data-meta-event="Contact" data-meta-name="WhatsApp (formulário do topo)" href="https://wa.me/5587988578910" target="_blank" rel="noopener">Enviar no WhatsApp →</a>
+        <a class="alt" href="diagnostico.html" data-meta-event="ViewContent" data-meta-name="Diagnóstico comercial">Ou faça o diagnóstico completo do seu comercial →</a>
+      </div>
+    </div>
   </div>
-</section>
 </main>
 <footer>
   <div class="wrap ft-top">
     <div class="ft-brand">
-      <a href="/" class="logo"><svg class="logo-svg" viewBox="100 15 1820 640" role="img" aria-label="NEX"><path d="M112 105 L228 105 Q252 105 270 122 L612 440 L612 595 L216 243 L145 140 L216 282 L216 460 L112 548 Z"/><path d="M612 205 L612 150 Q612 105 660 105 L1100 105 L1200 205 Z M688 275 L1115 275 L1045 365 L752 365 Z M655 308 L750 395 L750 450 L1250 450 L1150 550 L700 550 Q655 550 655 505 Z"/><path d="M1165 105 L1330 105 L1502 268 L1440 330 Z M1140 640 L1830 25 L1772 102 L1900 105 L1610 350 L1830 550 L1665 550 L1505 400 Z"/></svg></a>
+      <a href="./" class="logo"><svg class="logo-svg" viewBox="100 15 1820 640" role="img" aria-label="NEX"><path d="M112 105 L228 105 Q252 105 270 122 L612 440 L612 595 L216 243 L145 140 L216 282 L216 460 L112 548 Z"/><path d="M612 205 L612 150 Q612 105 660 105 L1100 105 L1200 205 Z M688 275 L1115 275 L1045 365 L752 365 Z M655 308 L750 395 L750 450 L1250 450 L1150 550 L700 550 Q655 550 655 505 Z"/><path d="M1165 105 L1330 105 L1502 268 L1440 330 Z M1140 640 L1830 25 L1772 102 L1900 105 L1610 350 L1830 550 L1665 550 L1505 400 Z"/></svg></a>
       <p>Inteligência comercial com IA. CRM, funil e atendimento automático para o seu comercial nunca mais dormir.</p>
     </div>
     <div class="ft-col">
       <h4>Produto</h4>
-      <ul><li><a href="/#sistema">Sistema</a></li><li><a href="/#ia">Análise com IA</a></li><li><a href="/#planos">Planos</a></li><li><a href="/parceiros">Parceiros</a></li><li><a href="/#faq">Dúvidas</a></li><li><a href="https://wa.me/5587988578910?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20de%20parceiros%20da%20NEX." target="_blank" rel="noopener" data-meta-event="Contact" data-meta-name="WhatsApp (rodapé, parceiros)">Fale conosco</a></li></ul>
+      <ul><li><a href="./#sistema">Sistema</a></li><li><a href="./#ia">Análise com IA</a></li><li><a href="./#planos">Planos</a></li><li><a href="./#faq">Dúvidas</a></li><li><a href="#form-topo">Fale conosco</a></li></ul>
     </div>
     <div class="ft-col">
       <h4>Informações</h4>
@@ -167,64 +191,39 @@ footer{border-top:1px solid rgba(91,43,255,.3);background:linear-gradient(to bot
   <div class="ft-legal">
     <div class="wrap">
       <div>
-        <nav aria-label="Legal"><a href="https://nexinteligence.com.br/termos" target="_blank" rel="noopener">Termos de uso</a><a href="https://nexinteligence.com.br/termos" target="_blank" rel="noopener">Política de privacidade</a><a href="https://nexinteligence.com.br/termos" target="_blank" rel="noopener">LGPD</a><a href="https://nexinteligence.com.br/termos" target="_blank" rel="noopener">Segurança</a><a href="https://wa.me/5587988578910?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20de%20parceiros%20da%20NEX." target="_blank" rel="noopener" data-meta-event="Contact" data-meta-name="WhatsApp (rodapé legal, parceiros)">Contato</a><a href="#">Preferências de cookies</a></nav>
+        <nav aria-label="Legal"><a href="https://nexinteligence.com.br/termos" target="_blank" rel="noopener">Termos de uso</a><a href="https://nexinteligence.com.br/termos" target="_blank" rel="noopener">Política de privacidade</a><a href="https://nexinteligence.com.br/termos" target="_blank" rel="noopener">LGPD</a><a href="https://nexinteligence.com.br/termos" target="_blank" rel="noopener">Segurança</a><a href="#form-topo">Contato</a><a href="#">Preferências de cookies</a></nav>
         <p>© 2026 Cnx Marketing e Tecnologia. Todos os direitos reservados. M. Leite Empreendimento em Marketing Ltda · CNPJ 47.633.832/0001-09. NEX é um produto da Conexão | Marketing e Tecnologia.</p>
       </div>
       <div class="made">Um produto da<b>Conexão <span class="made-sep">|</span> Marketing e Tecnologia</b></div>
     </div>
   </div>
 </footer>
-
-<script src="/nex-cookies.js?v=1"></script>
-<script src="/nex-nav.js?v=1"></script>
-<script src="/parceiros-data.js?v=2"></script>
+<script src="nex-cookies.js?v=1"></script>
 <script>
-/* Perfil do parceiro: /parceiros/<slug> (ou parceiro.html?p=<slug>). Conteúdo vem de parceiros-data.js. */
+/* Formulário "Fale com um especialista" (movido da Hero da página inicial, sem mudanças de campos ou integrações). */
 (() => {
-  const h = window.nexPartners, root = document.getElementById('pt-profile');
-  const nav = document.getElementById('nav'); const onS = () => nav.classList.toggle('scrolled', scrollY > 20);
-  addEventListener('scroll', onS, { passive: true }); onS();
-  if (!h || !root) return;
-  // links para o diretório seguem a configuração CLEAN_URLS de parceiros-data.js
-  const dir = h.dirUrl();
-  document.querySelectorAll('a[href="/parceiros"]').forEach(a => a.setAttribute('href', dir));
-  const fromPath = (location.pathname.match(/\/parceiros\/([^/?#]+)/) || [])[1];
-  const slug = decodeURIComponent(new URLSearchParams(location.search).get('p') || fromPath || '');
-  const p = h.bySlug(slug);
-  const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>';
-  if (!p) {
-    document.title = 'Parceiro não encontrado · NEX';
-    root.innerHTML = `<div class="pt-missing"><span class="eyebrow">Parceiros NEX</span><h1>Parceiro não encontrado</h1>
-      <p>Esse endereço não corresponde a nenhum parceiro da rede NEX.</p><a class="btn btn-primary" href="${dir}">Ver todos os parceiros <span class="arr">→</span></a></div>`;
-    return;
-  }
-  document.title = `${p.name} · Parceiro NEX`;
-  const md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute('content', `${p.name}: ${p.shortDescription}`);
-  const list = (title, arr, wide) => `<section class="${wide ? 'wide' : ''}"><h2>${title}</h2><ul>${arr.map(x => `<li>${h.esc(x)}</li>`).join('')}</ul></section>`;
-  const contact = where => `<a class="btn btn-primary" href="${h.esc(p.contactUrl)}" target="_blank" rel="noopener" data-meta-event="Contact" data-meta-name="Parceiro ${h.esc(p.name)} (${where})">Contatar parceiro <span class="arr">→</span></a>`;
-  root.innerHTML = `<div class="pt-prof">
-    <article class="pt-prof-main purple-card">
-      <span class="pt-seal${p.featured ? '' : ' soft'}">${p.featured ? STAR : ''}${h.esc(p.badge)}</span>
-      <div class="pt-head">${h.logoHTML(p)}<div><h1>${h.esc(p.name)}</h1><p class="tag">${h.esc(p.tagline)}</p></div></div>
-      <p>${h.esc(p.fullDescription)}</p>
-      <div class="pt-prof-lists">
-        ${list('Idiomas suportados', p.languages)}
-        ${list('Regiões que atendemos', p.regions)}
-        ${list('Serviços que oferecemos', p.services, true)}
-        <section class="wide"><h2>Segmentos atendidos</h2><ul class="pt-tags">${p.segments.map(s => `<li>${h.esc(s)}</li>`).join('')}</ul></section>
-      </div>
-    </article>
-    <aside class="pt-prof-side" aria-label="Contato">
-      <h2>Contato</h2>
-      <dl>
-        <div><dt>Localização</dt><dd>${h.esc(p.location)}</dd></div>
-        <div><dt>Países</dt><dd>${h.esc(p.countries.join(', '))}</dd></div>
-        ${p.website ? `<div><dt>Site</dt><dd><a href="${h.esc(p.website)}" target="_blank" rel="noopener">${h.esc(p.website.replace(/^https?:\/\//, ''))}</a></dd></div>` : ''}
-      </dl>
-      ${contact('perfil')}
-      <a class="btn btn-ghost" href="${dir}">Ver outros parceiros</a>
-    </aside>
-  </div>`;
+  const WA = '5587988578910';
+  const $ = id => document.getElementById(id);
+  // ---------- S1 formulário ----------
+  const form = $('lead-form'), wh = $('lf-whats');
+  wh.addEventListener('input', () => {
+    const d = wh.value.replace(/\D/g, '').slice(0, 11);
+    wh.value = d.length > 10 ? `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}` : d.length > 6 ? `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}` : d.length > 2 ? `(${d.slice(0, 2)}) ${d.slice(2)}` : d;
+  });
+  form.addEventListener('input', e => e.target.closest('.fld')?.classList.remove('invalid'));
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const v = { nome: $('lf-nome').value.trim(), whats: wh.value.trim(), emp: $('lf-emp').value.trim(), leads: $('lf-leads').value };
+    const checks = [['lf-nome', !!v.nome], ['lf-whats', v.whats.replace(/\D/g, '').length >= 10], ['lf-emp', !!v.emp], ['lf-leads', !!v.leads]];
+    let first = null;
+    checks.forEach(([id, ok]) => { $(id).closest('.fld').classList.toggle('invalid', !ok); if (!ok && !first) first = $(id); });
+    if (first) { first.focus(); return; }
+    if (typeof window.trackMetaEvent === 'function') window.trackMetaEvent('Lead', { content_name: 'Formulário do topo' });
+    const msg = `Olá! Vim pelo site da NEX e quero ver a NEX no meu negócio.\n\nNome: ${v.nome}\nEmpresa: ${v.emp}\nWhatsApp: ${v.whats}\nContatos por mês: ${v.leads}`;
+    $('lead-wa').href = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+    $('lead-ok-t').textContent = `Pronto, ${v.nome.split(/\s+/)[0]}!`;
+    form.hidden = true; $('lead-ok').hidden = false; $('lead-wa').focus();
+  });
 })();
 </script>
 </body>

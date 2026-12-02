@@ -422,7 +422,7 @@ section.block,section.sec:not(#sistema),footer{content-visibility:auto;contain-i
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <link rel="stylesheet" href="nex-cookies.css?v=1">
-<link rel="stylesheet" href="parceiros.css?v=2">
+<link rel="stylesheet" href="nex-nav.css?v=1">
 <!-- Meta Pixel (ID e eventos centralizados em nex-pixel.js; só carrega com consentimento de marketing) -->
 <script src="nex-pixel.js?v=1"></script>
 </head>
@@ -473,6 +473,14 @@ section.block,section.sec:not(#sistema),footer{content-visibility:auto;contain-i
 @media(max-width:960px){.h2-grid{grid-template-columns:1fr;gap:40px}.h2-copy{text-align:center}.h2-copy>p{margin-inline:auto}.h2-proof ul{align-items:flex-start;max-width:440px;margin-inline:auto;text-align:left}}
 @media(max-width:480px){.row2{grid-template-columns:1fr}}
 
+/* Hero sem formulário: uma coluna centralizada + CTA para formulario.html */
+.h2-grid.solo{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
+.h2-grid.solo .h2-copy{max-width:880px}
+.h2-grid.solo .h2-copy>p{margin-inline:auto;max-width:620px}
+.h2-grid.solo .h2-proof ul{align-items:flex-start;width:fit-content;margin-inline:auto;text-align:left}
+.h2-cta{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:36px;animation:rise 1s .55s var(--ease) both}
+.btn-cta{padding:19px 36px;font-size:17px}
+.h2-cta .fine{font-size:13px;color:#9d8fd6}
 /* S2 sistema (telas passando) */
 .tabs-sys{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:44px}
 .tab-sys{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:3px;align-items:flex-start;text-align:left;min-width:200px;max-width:260px;flex:1;padding:14px 16px 16px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--fg);font:inherit;cursor:pointer;transition:border-color .3s,background .3s}
@@ -770,7 +778,7 @@ section.block,section.sec:not(#sistema),footer{content-visibility:auto;contain-i
     <ul id="nav-menu">
       <li><a href="#sistema">Sistema</a></li><li><a href="#ia">Análise com IA</a></li>
       <li><a href="#planos">Planos</a></li><li><a href="#quem-somos">Quem somos</a></li>
-      <li><a href="parceiros.html">Parceiros</a></li><li><a href="#faq">FAQ</a></li>
+      <li><a href="#faq">FAQ</a></li>
     </ul>
     <a href="#demo" class="btn btn-primary btn-sm mag">Fale conosco</a>
     <button type="button" class="nav-burger" aria-controls="nav-menu" aria-expanded="false" aria-label="Abrir menu"><svg class="b" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7l-1.4-1.4L9.2 12 2.9 5.7l1.4-1.4 6.3 6.3 6.3-6.3z"/></svg></button>
@@ -781,7 +789,7 @@ section.block,section.sec:not(#sistema),footer{content-visibility:auto;contain-i
 <section class="h2-hero" id="topo">
   <canvas class="web" id="web" aria-hidden="true"></canvas>
   <div class="web-fade" aria-hidden="true"></div>
-  <div class="wrap h2-grid">
+  <div class="wrap h2-grid solo">
     <div class="h2-copy">
       <span class="badge"><span class="dot"></span>CRM + Agente de IA no seu WhatsApp</span>
       <h1>Responda todo lead em segundos e <em>venda mais</em> com o mesmo time.</h1>
@@ -791,27 +799,9 @@ section.block,section.sec:not(#sistema),footer{content-visibility:auto;contain-i
         <li><i>✓</i>Funil, conversas e equipe num só lugar</li>
         <li><i>✓</i>Implantação guiada e teste antes de publicar</li>
       </ul></div>
-    </div>
-    <div class="h2-form purple-card" id="form-topo">
-      <span class="eyebrow">Fale com um especialista</span>
-      <h3 style="margin-top:10px">Veja a NEX funcionando no seu negócio</h3>
-      <p class="sub">Preencha e receba o contato do nosso time pelo WhatsApp.</p>
-      <form id="lead-form" novalidate>
-        <div class="fld"><label for="lf-nome">Nome</label><input id="lf-nome" type="text" autocomplete="name" placeholder="Seu nome"><span class="err">Informe seu nome.</span></div>
-        <div class="row2">
-          <div class="fld"><label for="lf-whats">WhatsApp</label><input id="lf-whats" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000"><span class="err">WhatsApp com DDD.</span></div>
-          <div class="fld"><label for="lf-emp">Empresa</label><input id="lf-emp" type="text" autocomplete="organization" placeholder="Nome da empresa"><span class="err">Informe a empresa.</span></div>
-        </div>
-        <div class="fld"><label for="lf-leads">Quantos contatos você recebe por mês?</label>
-          <select id="lf-leads"><option value="">Selecione</option><option>Menos de 50</option><option>50 a 200</option><option>200 a 500</option><option>Mais de 500</option></select><span class="err">Selecione uma opção.</span></div>
-        <button type="submit" class="btn btn-primary">Quero ver a NEX no meu negócio →</button>
-        <p class="fine">Sem compromisso. Seus dados seguem a <a href="https://nexinteligence.com.br/privacidade" target="_blank" rel="noopener">Política de privacidade</a>.</p>
-      </form>
-      <div class="h2-ok" id="lead-ok" hidden>
-        <b id="lead-ok-t">Pronto!</b>
-        <p>Toque no botão para enviar seus dados no WhatsApp. Nosso time responde das 8h às 18h.</p>
-        <a class="btn btn-wa" id="lead-wa" data-meta-event="Contact" data-meta-name="WhatsApp (formulário do topo)" href="https://wa.me/5587988578910" target="_blank" rel="noopener">Enviar no WhatsApp →</a>
-        <a class="alt" href="diagnostico.html" data-meta-event="ViewContent" data-meta-name="Diagnóstico comercial">Ou faça o diagnóstico completo do seu comercial →</a>
+      <div class="h2-cta">
+        <a class="btn btn-primary btn-cta mag" href="formulario.html">Quero ver a NEX no meu negócio <span class="arr">→</span></a>
+        <p class="fine">Sem compromisso. Fale com um especialista e receba o contato do nosso time pelo WhatsApp.</p>
       </div>
     </div>
   </div>
@@ -997,24 +987,6 @@ section.block,section.sec:not(#sistema),footer{content-visibility:auto;contain-i
     <div class="faq"><details open><summary>Preciso trocar meu número de WhatsApp?</summary><div class="ans">Não. A NEX conecta o número que sua empresa já usa. Os clientes continuam falando com você pelo mesmo contato, agora com tudo registrado no CRM.</div></details><details><summary>A IA pode responder algo errado para o meu cliente?</summary><div class="ans">O agente responde com base nas informações do seu negócio, definidas no briefing. Antes de publicar, você testa o agente por 3 a 5 dias. Assuntos sensíveis podem ser passados automaticamente para uma pessoa da equipe.</div></details><details><summary>Quanto tempo leva para começar a usar?</summary><div class="ans">Depois da reunião de briefing, configuramos o agente e o CRM em 10 a 20 dias. Em seguida vem o período de teste, e só então o agente vai para o ar.</div></details><details><summary>Funciona para o meu segmento?</summary><div class="ans">A NEX atende empresas que vendem pelo WhatsApp: clínicas, imobiliárias, escolas e cursos, serviços, construção, seguros e outros. O agente é treinado com a linguagem e as regras do seu negócio.</div></details><details><summary>Meus dados e os dos meus clientes ficam seguros?</summary><div class="ans">Sim. A plataforma segue a LGPD, usa conexão criptografada, dados criptografados no banco e controle de acesso por perfil. Os dados dos seus clientes pertencem à sua empresa.</div></details><details><summary>Tem fidelidade ou taxa de cancelamento?</summary><div class="ans">As condições de contratação, prazo e cancelamento ficam definidas no contrato, de acordo com o plano escolhido. Nosso time explica tudo na reunião de apresentação.</div></details></div>
   </div>
 </section>
-<section class="sec" id="parceiros" style="padding-top:40px" aria-labelledby="pt-title">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <span class="eyebrow">Rede de parceiros</span>
-      <h2 id="pt-title">Quem implanta a NEX com você.</h2>
-      <p>Parceiros certificados configuram o CRM, o Agente de IA e as automações do jeito do seu negócio, e treinam o seu time para usar tudo desde o primeiro dia.</p>
-    </div>
-    <div class="pt-home">
-      <article class="pt-feat purple-card rv" id="pt-home-feat" aria-label="Parceiro oficial em destaque"></article>
-      <article class="pt-more rv" aria-labelledby="pt-more-t">
-        <div class="pt-stack"><ul id="pt-home-stack" aria-hidden="true"></ul><span class="pt-count" id="pt-home-count">Parceiros homologados</span></div>
-        <h3 id="pt-more-t">Explore nossa rede de especialistas</h3>
-        <p>Consultores e agências certificados pela NEX, cada um focado num nicho: clínicas, imobiliárias, e-commerce, vendas B2B e serviços. Filtre por especialidade e encontre quem já conhece o seu mercado.</p>
-        <a class="btn btn-ghost" href="parceiros.html">Encontrar um parceiro <span class="arr">→</span></a>
-      </article>
-    </div>
-  </div>
-</section>
 <div class="wrap">
   <section class="cta2 rv" id="cta-final">
     <div class="big" id="cta-clock">00:00</div>
@@ -1023,7 +995,7 @@ section.block,section.sec:not(#sistema),footer{content-visibility:auto;contain-i
     <p>Cada minuto sem atendimento é um cliente mais perto do concorrente. Coloque a NEX para responder por você hoje.</p>
     <div class="ctas">
       <a href="#demo" class="btn btn-primary mag">Quero a NEX no meu comercial <span class="arr">→</span></a>
-      <a href="#form-topo" class="btn btn-ghost mag">Preencher o formulário</a>
+      <a href="formulario.html" class="btn btn-ghost mag">Preencher o formulário</a>
     </div>
   </section>
 </div>
@@ -1036,7 +1008,7 @@ section.block,section.sec:not(#sistema),footer{content-visibility:auto;contain-i
     </div>
     <div class="ft-col">
       <h4>Produto</h4>
-      <ul><li><a href="#sistema">Sistema</a></li><li><a href="#ia">Análise com IA</a></li><li><a href="#planos">Planos</a></li><li><a href="parceiros.html">Parceiros</a></li><li><a href="#faq">Dúvidas</a></li><li><a href="#demo">Fale conosco</a></li></ul>
+      <ul><li><a href="#sistema">Sistema</a></li><li><a href="#ia">Análise com IA</a></li><li><a href="#planos">Planos</a></li><li><a href="#faq">Dúvidas</a></li><li><a href="#demo">Fale conosco</a></li></ul>
     </div>
     <div class="ft-col">
       <h4>Informações</h4>
@@ -1090,28 +1062,6 @@ section.block,section.sec:not(#sistema),footer{content-visibility:auto;contain-i
 <!-- COOKIES (LGPD): banner e painel em nex-cookies.js / nex-cookies.css -->
 <script src="nex-cookies.js?v=1"></script>
 <script src="nex-nav.js?v=1"></script>
-<script src="parceiros-data.js?v=2"></script>
-<script>
-/* Seção "Rede de parceiros" da Home: card do parceiro em destaque + convite para o diretório (dados em parceiros-data.js). */
-(() => {
-  const list = window.NEX_PARTNERS, h = window.nexPartners;
-  const feat = document.getElementById('pt-home-feat');
-  if (!list || !h || !feat) return;
-  const p = list.find(x => x.featured) || list[0];
-  const others = list.filter(x => x !== p);
-  feat.innerHTML = `
-    <span class="pt-seal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>Parceiro Oficial em Destaque</span>
-    <div class="pt-head">${h.logoHTML(p)}<div><h3>${h.esc(p.name)}</h3><span class="pt-loc">${h.esc(p.location)}</span></div></div>
-    <p>${h.esc(p.shortDescription)}</p>
-    <ul class="pt-tags" aria-label="Especialidades">${p.specialties.map(s => `<li>${h.esc(s)}</li>`).join('')}</ul>
-    <div class="pt-acts">
-      <a class="btn btn-primary" href="${h.esc(p.contactUrl)}" target="_blank" rel="noopener" data-meta-event="Contact" data-meta-name="Parceiro ${h.esc(p.name)} (Home)">Falar com a ${h.esc(p.name.replace(/^Assessoria\s+/, ''))} <span class="arr">→</span></a>
-      <a class="btn btn-ghost" href="${h.profileUrl(p)}">Ver detalhes</a>
-    </div>`;
-  document.getElementById('pt-home-stack').innerHTML = others.slice(0, 5).map(x => `<li>${h.logoHTML(x)}</li>`).join('');
-  document.getElementById('pt-home-count').textContent = `+${others.length} parceiros homologados`;
-})();
-</script>
 
 <button type="button" class="fc-fab" id="fc-fab" aria-haspopup="dialog"><span class="live"></span>Fale conosco</button>
 <div class="fc" id="fc" role="dialog" aria-modal="true" aria-labelledby="fc-title" hidden>
@@ -1141,7 +1091,6 @@ section.block,section.sec:not(#sistema),footer{content-visibility:auto;contain-i
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(pointer: fine)').matches;
-  const WA = '5587988578910';
   const $ = id => document.getElementById(id);
 
   // nav com vidro ao rolar
@@ -1152,27 +1101,6 @@ section.block,section.sec:not(#sistema),footer{content-visibility:auto;contain-i
   if (fine && !reduce) document.querySelectorAll('.mag').forEach(el => {
     el.addEventListener('mousemove', e => { const r = el.getBoundingClientRect(); el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .3}px,${(e.clientY - r.top - r.height / 2) * .3}px)`; });
     el.addEventListener('mouseleave', () => el.style.transform = '');
-  });
-
-  // ---------- S1 formulário ----------
-  const form = $('lead-form'), wh = $('lf-whats');
-  wh.addEventListener('input', () => {
-    const d = wh.value.replace(/\D/g, '').slice(0, 11);
-    wh.value = d.length > 10 ? `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}` : d.length > 6 ? `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}` : d.length > 2 ? `(${d.slice(0, 2)}) ${d.slice(2)}` : d;
-  });
-  form.addEventListener('input', e => e.target.closest('.fld')?.classList.remove('invalid'));
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    const v = { nome: $('lf-nome').value.trim(), whats: wh.value.trim(), emp: $('lf-emp').value.trim(), leads: $('lf-leads').value };
-    const checks = [['lf-nome', !!v.nome], ['lf-whats', v.whats.replace(/\D/g, '').length >= 10], ['lf-emp', !!v.emp], ['lf-leads', !!v.leads]];
-    let first = null;
-    checks.forEach(([id, ok]) => { $(id).closest('.fld').classList.toggle('invalid', !ok); if (!ok && !first) first = $(id); });
-    if (first) { first.focus(); return; }
-    if (typeof window.trackMetaEvent === 'function') window.trackMetaEvent('Lead', { content_name: 'Formulário do topo' });
-    const msg = `Olá! Vim pelo site da NEX e quero ver a NEX no meu negócio.\n\nNome: ${v.nome}\nEmpresa: ${v.emp}\nWhatsApp: ${v.whats}\nContatos por mês: ${v.leads}`;
-    $('lead-wa').href = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
-    $('lead-ok-t').textContent = `Pronto, ${v.nome.split(/\s+/)[0]}!`;
-    form.hidden = true; $('lead-ok').hidden = false; $('lead-wa').focus();
   });
 
   // ---------- S2 telas passando ----------
