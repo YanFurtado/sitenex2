@@ -479,7 +479,8 @@ section.block,section.sec:not(#sistema),footer{content-visibility:auto;contain-i
 .h2-grid.solo .h2-proof ul{align-items:flex-start;width:fit-content;margin-inline:auto;text-align:left}
 .h2-cta{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:36px;animation:rise 1s .55s var(--ease) both}
 .btn-cta{padding:19px 36px;font-size:17px}
-.h2-cta .fine{font-size:13px;color:#9d8fd6}
+/* CTA da Hero fica verde ao passar o mouse (verde de referência #1E9E54) */
+.h2-cta .btn-cta:hover,.h2-cta .btn-cta:focus-visible{background:#1e9e54;box-shadow:0 0 0 1px rgba(30,158,84,.9),0 14px 60px -6px rgba(30,158,84,.95)}
 /* Hero sem título: o texto de apoio vira o destaque principal */
 .h2-copy h1.h2-lead{font:600 clamp(26px,3.6vw,44px)/1.18 var(--f-display);letter-spacing:-.025em;color:var(--fg);max-width:900px;margin:24px auto 0}
 .h2-grid.solo .h2-proof{margin-top:34px}
@@ -798,9 +799,7 @@ section.block,section.sec:not(#sistema),footer{content-visibility:auto;contain-i
         <li><i>✓</i>Implantação guiada e teste antes de publicar</li>
       </ul></div>
       <div class="h2-cta">
-        <a class="btn btn-primary btn-cta mag" href="formulario.html">Quero ver a NEX no meu negócio <span class="arr">→</span></a>
-        <p class="fine">Sem compromisso. Fale com um especialista e receba o contato do nosso time pelo WhatsApp.</p>
-      </div>
+        <a class="btn btn-primary btn-cta mag" href="formulario.html">Quero ver a NEX no meu negócio <span class="arr">→</span></a>      </div>
     </div>
   </div>
 </section>
