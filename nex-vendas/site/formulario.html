@@ -117,6 +117,8 @@ footer{border-top:1px solid rgba(91,43,255,.3);background:linear-gradient(to bot
 .skip:focus{top:calc(12px + env(safe-area-inset-top,0px))}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* Página do formulário */
+.h2-form .plan-pick{display:inline-flex;gap:6px;margin-top:12px;padding:6px 12px;border-radius:99px;background:rgba(139,92,246,.18);border:1px solid rgba(139,92,246,.45);color:#ddd6fe;font:600 13px var(--f-body)}
+.h2-form .plan-pick b{color:#fff}
 .fm-top{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(8,8,12,.85);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
 .fm-top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
 .fm-back{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;font-weight:600;color:#c4b5fd}
@@ -146,6 +148,7 @@ footer{border-top:1px solid rgba(91,43,255,.3);background:linear-gradient(to bot
       <span class="eyebrow">Fale com um especialista</span>
       <h3 style="margin-top:10px">Veja a NEX funcionando no seu negócio</h3>
       <p class="sub">Preencha e receba o contato do nosso time pelo WhatsApp.</p>
+      <p class="plan-pick" id="lf-plan" hidden>Plano escolhido: <b></b></p>
       <form id="lead-form" novalidate>
         <div class="fld"><label for="lf-nome">Nome</label><input id="lf-nome" type="text" autocomplete="name" placeholder="Seu nome"><span class="err">Informe seu nome.</span></div>
         <div class="row2">
@@ -204,6 +207,9 @@ footer{border-top:1px solid rgba(91,43,255,.3);background:linear-gradient(to bot
 (() => {
   const WA = '5587988578910';
   const $ = id => document.getElementById(id);
+  // plano escolhido na LP (formulario.html?plano=Gold|Platinum|Black)
+  const plano = ['Gold', 'Platinum', 'Black'].find(p => p === new URLSearchParams(location.search).get('plano'));
+  if (plano) { $('lf-plan').hidden = false; $('lf-plan').querySelector('b').textContent = plano; }
   // ---------- S1 formulário ----------
   const form = $('lead-form'), wh = $('lf-whats');
   wh.addEventListener('input', () => {
@@ -219,7 +225,7 @@ footer{border-top:1px solid rgba(91,43,255,.3);background:linear-gradient(to bot
     checks.forEach(([id, ok]) => { $(id).closest('.fld').classList.toggle('invalid', !ok); if (!ok && !first) first = $(id); });
     if (first) { first.focus(); return; }
     if (typeof window.trackMetaEvent === 'function') window.trackMetaEvent('Lead', { content_name: 'Formulário do topo' });
-    const msg = `Olá! Vim pelo site da NEX e quero ver a NEX no meu negócio.\n\nNome: ${v.nome}\nEmpresa: ${v.emp}\nWhatsApp: ${v.whats}\nContatos por mês: ${v.leads}`;
+    const msg = `Olá! Vim pelo site da NEX e quero ver a NEX no meu negócio.\n\nNome: ${v.nome}\nEmpresa: ${v.emp}\nWhatsApp: ${v.whats}\nContatos por mês: ${v.leads}${plano ? `\nPlano de interesse: ${plano}` : ''}`;
     $('lead-wa').href = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
     $('lead-ok-t').textContent = `Pronto, ${v.nome.split(/\s+/)[0]}!`;
     form.hidden = true; $('lead-ok').hidden = false; $('lead-wa').focus();
